@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # SoapySDR Remote Server (for RTL-SDR, HackRF, BladeRF, etc.)
+  # This service shares your SDR hardware with other containers via TCP
+  soapy-remote-server:
+    image: ghcr.io/pothosware/soapy-remote:latest
+    container_name: soapy-remote-server
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - SDR_DEVICE_TYPE=${SDR_DEVICE_TYPE:-rtlsdr}
+      - SDR_SERIAL=${SDR_SERIAL:-00000001}
+      - SOAPY_REMOTE_PORT=55132
+      - SOAPY_REMOTE_HOST=0.0.0.0
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb:ro
+    command: >
+      bash -c "
+      case \"$$SDR_DEVICE_TYPE\" in
+        rtlsdr) DEVICE_ARGS=\"driver=rtlsdr,serial=$$SDR_SERIAL\" ;;
+        hackrf) DEVICE_ARGS=\"driver=hackrf,serial=$$SDR_SERIAL\" ;;
+        bladerf) DEVICE_ARGS=\"driver=bladerf,serial=$$SDR_SERIAL\" ;;
+        airspy) DEVICE_ARGS=\"driver=airspy,serial=$$SDR_SERIAL\" ;;
+        airspyhf) DEVICE_ARGS=\"driver=airspyhf,serial=$$SDR_SERIAL\" ;;
+        pluto) DEVICE_ARGS=\"driver=pluto,serial=$$SDR_SERIAL\" ;;
+        lime) DEVICE_ARGS=\"driver=lime,serial=$$SDR_SERIAL\" ;;
+        rtl_tcp) DEVICE_ARGS=\"driver=rtl_tcp,serial=$$SDR_SERIAL\" ;;
+        *) echo \"Unknown device type: $$SDR_DEVICE_TYPE\"; exit 1 ;;
+      esac
+      echo \"Starting SoapyRemote server with device: $$DEVICE_ARGS\"
+      soapy_remote -d \"$$DEVICE_ARGS\" -H 0.0.0.0 -p 55132
+      "
+
+  # OpenWebRX+ - Software Defined Radio Web Interface
+  # Main receiver application with web UI
+  openwebrx:
+    image: slechev/openwebrxplus:latest
+    container_name: openwebrx
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - SOAPY_SDR_SERVER=172.17.0.1:55132
+      - SDR_DEVICE_TYPE=${SDR_DEVICE_TYPE:-rtlsdr}
+    volumes:
+      - openwebrx-lib:/var/lib/openwebrx
+      - openwebrx-etc:/etc/openwebrx
+      - /home/hoan/ground-station/openwebrx-sdr.conf:/etc/openwebrx/openwebrx.conf.d/30-sdr.conf:ro
+      - /home/hoan/ground-station/openwebrx-settings.json:/etc/openwebrx/openwebrx.conf.d/40-settings.json:ro
+
+  # SatNOGS Client (optional - for satellite tracking)
+  # Can be removed if not needed
+  satnogs-client:
+    image: satnogs-client-custom:latest
+    container_name: satnogs-client
+    restart: unless-stopped
+    privileged: true
+    shm_size: "1gb"
+    ipc: host
+    network_mode: host
+    build: ./satnogs-build
+    volumes:
+      - ./satnogs-entrypoint.sh:/entrypoint.sh
+      - satnogs-data:/tmp/.satnogs
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - SATNOGS_API_TOKEN=86275e2690f513162dd1a756247851e7f6f8b1b6
+      - SATNOGS_STATION_ID=2824
+      - SATNOGS_STATION_LAT=21.03
+      - SATNOGS_STATION_LON=105.85
+      - SATNOGS_STATION_ELEV=10
+      - SDR_DEVICE_TYPE=${SDR_DEVICE_TYPE:-rtlsdr}
+      - SATNOGS_SOAPY_RX_DEVICE=driver=remote,remote=127.0.0.1:55132,remote:driver=${SDR_DEVICE_TYPE:-rtlsdr}
+      - SATNOGS_RX_SAMP_RATE=2.048e6
+      - SATNOGS_ANTENNA=RX
+      - SATNOGS_RIG_MODEL=RIG_MODEL_DUMMY
+      - SATNOGS_ROT_MODEL=ROT_MODEL_DUMMY
+      - GR_VM_CIRCBUF_TYPE=mmap_tmpfile
+      - SATNOGS_LOG_LEVEL=DEBUG
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+
+volumes:
+  openwebrx-lib:
+  openwebrx-etc:
+  satnogs-data:

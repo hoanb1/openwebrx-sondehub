@@ -1,0 +1,275 @@
+{
+  "sdrs": {
+    "remote-rtlsdr": {
+      "name": "RTL-SDR",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "rtlsdr",
+          "center_freq": 433000000,
+          "samp_rate": 2048000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 5000,
+          "rf_gain": 43
+        },
+        "airband": {
+          "name": "Airband",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "rtlsdr",
+          "center_freq": 109000000,
+          "samp_rate": 2048000,
+          "start_freq": 109000000,
+          "start_mod": "am",
+          "tuning_step": 8333,
+          "rf_gain": 43
+        },
+        "satellite": {
+          "name": "Satellite",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "rtlsdr",
+          "center_freq": 137500000,
+          "samp_rate": 2048000,
+          "start_freq": 137500000,
+          "start_mod": "fm",
+          "tuning_step": 5000,
+          "rf_gain": 43
+        }
+      }
+    },
+    "remote-hackrf": {
+      "name": "HackRF",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "hackrf",
+          "center_freq": 433000000,
+          "samp_rate": 2000000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 32,
+          "lna_gain": 16,
+          "vga_gain": 20
+        },
+        "satellite": {
+          "name": "Satellite",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "hackrf",
+          "center_freq": 137500000,
+          "samp_rate": 2500000,
+          "start_freq": 137500000,
+          "start_mod": "fm",
+          "tuning_step": 1000,
+          "rf_gain": 24,
+          "lna_gain": 16,
+          "vga_gain": 20
+        },
+        "wideband": {
+          "name": "Wideband",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "hackrf",
+          "center_freq": 900000000,
+          "samp_rate": 20000000,
+          "start_freq": 900000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 16,
+          "lna_gain": 0,
+          "vga_gain": 20
+        }
+      }
+    },
+    "remote-bladerf": {
+      "name": "BladeRF",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "bladerf",
+          "center_freq": 433000000,
+          "samp_rate": 1536000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 40,
+          "rx_lna": 3,
+          "rx_vga1": 3,
+          "rx_vga2": 0
+        },
+        "satellite": {
+          "name": "Satellite",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "bladerf",
+          "center_freq": 137500000,
+          "samp_rate": 1536000,
+          "start_freq": 137500000,
+          "start_mod": "fm",
+          "tuning_step": 1000,
+          "rf_gain": 32,
+          "rx_lna": 2,
+          "rx_vga1": 3,
+          "rx_vga2": 0
+        },
+        "high_performance": {
+          "name": "High Performance",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "bladerf",
+          "center_freq": 433000000,
+          "samp_rate": 2800000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 40,
+          "rx_lna": 3,
+          "rx_vga1": 3,
+          "rx_vga2": 3
+        }
+      }
+    },
+    "remote-airspy": {
+      "name": "Airspy",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "airspy",
+          "center_freq": 433000000,
+          "samp_rate": 2500000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 21,
+          "lna_gain": 1,
+          "mixer_gain": 1,
+          "vga_gain": 5
+        },
+        "satellite": {
+          "name": "Satellite",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "airspy",
+          "center_freq": 137500000,
+          "samp_rate": 2500000,
+          "start_freq": 137500000,
+          "start_mod": "fm",
+          "tuning_step": 1000,
+          "rf_gain": 18,
+          "lna_gain": 1,
+          "mixer_gain": 1,
+          "vga_gain": 5
+        },
+        "sensitivity": {
+          "name": "Sensitivity",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "airspy",
+          "center_freq": 433000000,
+          "samp_rate": 1000000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 21,
+          "lna_gain": 4,
+          "mixer_gain": 1,
+          "vga_gain": 10
+        }
+      }
+    },
+    "remote-airspyhf": {
+      "name": "Airspy HF+",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "airspyhf",
+          "center_freq": 7000000,
+          "samp_rate": 192000,
+          "start_freq": 7000000,
+          "start_mod": "am",
+          "tuning_step": 1000,
+          "hf_attack": 0,
+          "hf_sensitivity": 16
+        },
+        "shortwave": {
+          "name": "Shortwave",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "airspyhf",
+          "center_freq": 14200000,
+          "samp_rate": 384000,
+          "start_freq": 14200000,
+          "start_mod": "usb",
+          "tuning_step": 1000,
+          "hf_attack": 6,
+          "hf_sensitivity": 16
+        }
+      }
+    },
+    "remote-rtl-tcp": {
+      "name": "RTL-TCP",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "127.0.0.1:1234",
+          "remote_driver": "rtl_tcp",
+          "center_freq": 433000000,
+          "samp_rate": 2048000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 5000,
+          "rf_gain": 43,
+          "tuner_gain_mode": 1
+        }
+      }
+    },
+    "remote-plutosdr": {
+      "name": "PlutoSDR",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "pluto",
+          "center_freq": 433000000,
+          "samp_rate": 2000000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 64,
+          "rf_port_select": "A_BALANCED"
+        }
+      }
+    },
+    "remote-limesdr": {
+      "name": "LimeSDR",
+      "type": "soapy_remote",
+      "profiles": {
+        "default": {
+          "name": "Default",
+          "remote": "172.17.0.1:55132",
+          "remote_driver": "lime",
+          "center_freq": 433000000,
+          "samp_rate": 2000000,
+          "start_freq": 433000000,
+          "start_mod": "nfm",
+          "tuning_step": 1000,
+          "rf_gain": 40,
+          "rf_port_select": "LNAW",
+          "rf_bandwidth": 2000000
+        }
+      }
+    }
+  },
+  "sonde_url": "https://sondehub.org/{}",
+  "mqtt_enabled": true,
+  "mqtt_host": "127.0.0.1",
+  "mqtt_port": 1883,
+  "mqtt_sonde": true,
+  "mqtt_topic": "sondehub"
+}
